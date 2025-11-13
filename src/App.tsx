@@ -4,6 +4,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import News from "./pages/News";
+import Creativity from "./pages/Creativity";
+import Events from "./pages/Events";
+import Marketplace from "./pages/Marketplace";
+import Lodging from "./pages/Lodging";
+import Restaurants from "./pages/Restaurants";
+import Artisans from "./pages/Artisans";
+import Diaspora from "./pages/Diaspora";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -16,6 +24,16 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/creativity" element={<Creativity />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/marketplace" element={<Marketplace />} />
+          <Route path="/lodging" element={<Lodging />} />
+          <Route path="/restaurants" element={<Restaurants />} />
+          <Route path="/artisans" element={<Artisans />} />
+          <Route path="/diaspora" element={<Diaspora />} />
+          <Route path="/explore" element={<Index />} />
+          <Route path="/create" element={<Index />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
