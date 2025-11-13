@@ -29,6 +29,9 @@ const Header = () => {
                 <Link to="/news">News & Media</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
+                <Link to="/articles">Articles</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
                 <Link to="/creativity">Creativity</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
@@ -76,6 +79,9 @@ const Header = () => {
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuItem asChild>
               <Link to="/news">News & Media</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link to="/articles">Articles</Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link to="/creativity">Creativity</Link>
