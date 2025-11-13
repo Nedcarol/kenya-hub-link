@@ -16,7 +16,7 @@ const Header = () => {
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary text-secondary-foreground font-bold text-xl">
             K
           </div>
-          <span className="text-xl font-bold">Kenya.com</span>
+          <span className="text-xl font-bold">Kenya Connect Hub</span>
         </Link>
 
         <nav className="hidden md:flex items-center space-x-6">

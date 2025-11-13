@@ -1,14 +1,30 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle, Award, Heart } from "lucide-react";
+import { CheckCircle, Award, Heart, Sun, Moon } from "lucide-react";
+import { useState } from "react";
 
 const HeroSection = () => {
+  const [isDark, setIsDark] = useState(true);
+  
   return (
-    <div className="relative min-h-[600px] flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-muted/30 to-background">
+    <div className={`relative min-h-[600px] flex items-center justify-center overflow-hidden ${
+      isDark 
+        ? 'bg-gradient-to-br from-black via-kenya-black to-kenya-green/20' 
+        : 'bg-gradient-to-br from-background via-muted/30 to-background'
+    }`}>
       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=2072')] bg-cover bg-center opacity-20" />
       
-      <div className="container relative z-10 text-center py-20">
+      <Button 
+        onClick={() => setIsDark(!isDark)}
+        size="icon"
+        variant="outline"
+        className="absolute top-4 right-4 z-20 rounded-full"
+      >
+        {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      </Button>
+      
+      <div className={`container relative z-10 text-center py-20 ${isDark ? 'text-white' : ''}`}>
         <div className="flex flex-wrap items-center justify-center gap-6 mb-8">
           <div className="flex items-center gap-2">
             <span className="text-4xl font-bold text-secondary">15,000+</span>
@@ -25,7 +41,7 @@ const HeroSection = () => {
         </div>
 
         <h1 className="text-5xl md:text-7xl font-bold mb-6">
-          Kenya.com — <span className="text-accent">Discover</span>,{" "}
+          Kenya Connect Hub — <span className="text-accent">Discover</span>,{" "}
           <span className="text-secondary">Create</span> & Connect
         </h1>
 
