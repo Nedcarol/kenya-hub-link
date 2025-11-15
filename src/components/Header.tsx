@@ -114,6 +114,16 @@ const Header = () => {
             <DropdownMenuItem asChild>
               <Link to="/diaspora">Diaspora</Link>
             </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Button 
+                variant="default" 
+                size="sm"
+                className="w-full bg-gradient-to-r from-[#B91C1C] to-[#16A34A] hover:from-[#991B1B] hover:to-[#15803D] text-white font-semibold"
+                onClick={() => navigate('/auth')}
+              >
+                Sign In
+              </Button>
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
