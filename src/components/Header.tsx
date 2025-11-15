@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, MapPin, Clock } from "lucide-react";
+import { Menu, MapPin, Clock, Sparkles } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,14 +9,19 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const Header = () => {
+  const navigate = useNavigate();
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b bg-gradient-to-r from-background via-accent/5 to-secondary/5 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80 shadow-sm">
       <div className="container flex h-16 items-center justify-between">
-        <Link to="/" className="flex items-center space-x-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary text-secondary-foreground font-bold text-xl">
-            K
+        <Link to="/" className="flex items-center space-x-3 group">
+          <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#B91C1C] via-[#DC2626] to-[#16A34A] shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-105">
+            <span className="text-white font-black text-xl drop-shadow-lg">KE</span>
+            <Sparkles className="absolute -top-1 -right-1 h-3 w-3 text-yellow-300 animate-pulse" />
           </div>
-          <span className="text-xl font-bold">Kenya Connect Hub</span>
+          <span className="text-xl font-bold bg-gradient-to-r from-[#B91C1C] to-[#16A34A] bg-clip-text text-transparent">
+            Kenya Connect Hub
+          </span>
         </Link>
 
         <nav className="hidden md:flex items-center space-x-6">
@@ -29,7 +34,7 @@ const Header = () => {
                 <Link to="/news">News & Media</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link to="/articles">Articles</Link>
+                <Link to="/blog">Blog</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/creativity">Creativity</Link>
@@ -65,7 +70,12 @@ const Header = () => {
             <span>Airtime</span>
           </div>
 
-          <Button variant="ghost" size="sm">
+          <Button 
+            variant="default" 
+            size="sm"
+            className="bg-gradient-to-r from-[#B91C1C] to-[#16A34A] hover:from-[#991B1B] hover:to-[#15803D] text-white font-semibold shadow-lg"
+            onClick={() => navigate('/auth')}
+          >
             Sign In
           </Button>
         </nav>
@@ -81,7 +91,7 @@ const Header = () => {
               <Link to="/news">News & Media</Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
-              <Link to="/articles">Articles</Link>
+              <Link to="/blog">Blog</Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link to="/creativity">Creativity</Link>

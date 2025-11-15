@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import CategoryGrid from "@/components/CategoryGrid";
+import IrresistibleOffer from "@/components/IrresistibleOffer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Globe } from "lucide-react";
@@ -29,6 +30,8 @@ const Index = () => {
         </div>
 
         <CategoryGrid />
+
+        <IrresistibleOffer />
 
         <section className="container py-16">
           <div className="text-center mb-12">

@@ -13,6 +13,7 @@ import Lodging from "./pages/Lodging";
 import Restaurants from "./pages/Restaurants";
 import Artisans from "./pages/Artisans";
 import Diaspora from "./pages/Diaspora";
+import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/news" element={<News />} />
+          <Route path="/blog" element={<Articles />} />
           <Route path="/articles" element={<Articles />} />
           <Route path="/creativity" element={<Creativity />} />
           <Route path="/events" element={<Events />} />
@@ -34,6 +36,7 @@ const App = () => (
           <Route path="/restaurants" element={<Restaurants />} />
           <Route path="/artisans" element={<Artisans />} />
           <Route path="/diaspora" element={<Diaspora />} />
+          <Route path="/auth" element={<Auth />} />
           <Route path="/explore" element={<Index />} />
           <Route path="/create" element={<Index />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
