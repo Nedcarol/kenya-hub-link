@@ -2,7 +2,16 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Clock, User, Filter, ArrowUpDown } from "lucide-react";
+import { useState, useMemo } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const articles = [
   {
@@ -62,20 +71,71 @@ const articles = [
 ];
 
 const Articles = () => {
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [sortBy, setSortBy] = useState<string>("date");
+
+  const categories = ["all", ...Array.from(new Set(articles.map(a => a.category)))];
+
+  const filteredAndSortedArticles = useMemo(() => {
+    let filtered = selectedCategory === "all" 
+      ? articles 
+      : articles.filter(a => a.category === selectedCategory);
+
+    return filtered.sort((a, b) => {
+      if (sortBy === "date") {
+        return new Date(b.date).getTime() - new Date(a.date).getTime();
+      } else if (sortBy === "readTime") {
+        return parseInt(a.readTime) - parseInt(b.readTime);
+      }
+      return 0;
+    });
+  }, [selectedCategory, sortBy]);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
         <div className="bg-gradient-to-br from-accent/10 via-background to-secondary/10 py-20">
           <div className="container">
-            <h1 className="text-5xl md:text-6xl font-bold mb-4">Articles</h1>
+            <h1 className="text-5xl md:text-6xl font-bold mb-4">Blog</h1>
             <p className="text-xl text-muted-foreground">In-depth stories and insights from Kenya</p>
           </div>
         </div>
 
         <div className="container py-12">
+          <div className="flex flex-col sm:flex-row gap-4 mb-8">
+            <div className="flex items-center gap-2">
+              <Filter className="h-4 w-4" />
+              <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Filter by category" />
+                </SelectTrigger>
+                <SelectContent>
+                  {categories.map((cat) => (
+                    <SelectItem key={cat} value={cat}>
+                      {cat === "all" ? "All Categories" : cat}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            
+            <div className="flex items-center gap-2">
+              <ArrowUpDown className="h-4 w-4" />
+              <Select value={sortBy} onValueChange={setSortBy}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Sort by" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="date">Newest First</SelectItem>
+                  <SelectItem value="readTime">Read Time</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {articles.map((article, index) => (
+            {filteredAndSortedArticles.map((article, index) => (
               <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
                 <div className="aspect-video relative overflow-hidden">
                   <img
