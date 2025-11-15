@@ -53,7 +53,7 @@ const HeroSection = () => {
           <Button asChild size="lg" className="bg-secondary hover:bg-secondary/90">
             <Link to="/explore">Explore Content</Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
+          <Button asChild size="lg" className="bg-gradient-to-r from-[#B91C1C] to-[#16A34A] hover:from-[#991B1B] hover:to-[#15803D] text-white font-semibold">
             <Link to="/create">Submit Content</Link>
           </Button>
         </div>
