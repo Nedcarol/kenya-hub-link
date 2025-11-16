@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -16,67 +17,100 @@ import { Separator } from "@/components/ui/separator";
 const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user, signIn, signUp, signInWithProvider, resetPassword } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showSignUpPassword, setShowSignUpPassword] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
 
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (user) {
+      navigate("/");
+    }
+  }, [user, navigate]);
+
   const handleSignIn = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     
-    // Simulate authentication
-    setTimeout(() => {
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+
+    const { error } = await signIn(email, password);
+    
+    if (error) {
       toast({
-        title: "Welcome back!",
-        description: "You've successfully signed in.",
+        title: "Error signing in",
+        description: error.message,
+        variant: "destructive"
       });
       setIsLoading(false);
-      navigate("/");
-    }, 1000);
+    } else {
+      toast({
+        title: "Welcome back!",
+        description: "You've successfully signed in."
+      });
+    }
   };
 
   const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     
-    // Simulate registration
-    setTimeout(() => {
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get('signup-email') as string;
+    const password = formData.get('signup-password') as string;
+    const fullName = formData.get('name') as string;
+
+    const { error } = await signUp(email, password, fullName);
+    
+    if (error) {
       toast({
-        title: "Account created!",
-        description: "Welcome to Kenya Connect Hub.",
+        title: "Error creating account",
+        description: error.message,
+        variant: "destructive"
       });
       setIsLoading(false);
-      navigate("/");
-    }, 1000);
+    } else {
+      toast({
+        title: "Account created!",
+        description: "Welcome to Kenya Connect Hub."
+      });
+      setIsLoading(false);
+    }
   };
 
   const handleForgotPassword = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     
-    // Simulate password reset email
-    setTimeout(() => {
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get('reset-email') as string;
+
+    const { error } = await resetPassword(email);
+    
+    if (error) {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive"
+      });
+    } else {
       toast({
         title: "Reset link sent!",
-        description: "Check your email for password reset instructions.",
+        description: "Check your email for password reset instructions."
       });
-      setIsLoading(false);
       setShowForgotPassword(false);
-    }, 1000);
+    }
+    setIsLoading(false);
   };
 
-  const handleSocialLogin = (provider: string) => {
+  const handleSocialLogin = async (provider: 'google' | 'facebook') => {
     setIsLoading(true);
-    // Simulate social login
-    setTimeout(() => {
-      toast({
-        title: "Welcome!",
-        description: `Successfully signed in with ${provider}.`,
-      });
-      setIsLoading(false);
-      navigate("/");
-    }, 1000);
+    await signInWithProvider(provider);
+    setIsLoading(false);
   };
 
   return (
@@ -162,7 +196,7 @@ const Auth = () => {
                     type="button"
                     variant="outline"
                     className="w-full"
-                    onClick={() => handleSocialLogin("Google")}
+                    onClick={() => handleSocialLogin("google")}
                     disabled={isLoading}
                   >
                     <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24">
@@ -189,7 +223,7 @@ const Auth = () => {
                     type="button"
                     variant="outline"
                     className="w-full"
-                    onClick={() => handleSocialLogin("Facebook")}
+                    onClick={() => handleSocialLogin("facebook")}
                     disabled={isLoading}
                   >
                     <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="#1877F2">
