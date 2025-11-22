@@ -59,6 +59,9 @@ const Header = () => {
                 <Link to="/artisans">Artisans</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
+                <Link to="/jobs">Job Vacancies</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
                 <Link to="/diaspora">Diaspora</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -137,12 +140,16 @@ const Header = () => {
             <DropdownMenuItem asChild>
               <Link to="/restaurants">Restaurants</Link>
             </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link to="/artisans">Artisans</Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link to="/diaspora">Diaspora</Link>
-            </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/artisans">Artisans</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/jobs">Job Vacancies</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/diaspora">Diaspora</Link>
+              </DropdownMenuItem>
+            <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Button 
                 variant="default" 

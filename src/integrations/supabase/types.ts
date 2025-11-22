@@ -14,6 +14,116 @@ export type Database = {
   }
   public: {
     Tables: {
+      job_applications: {
+        Row: {
+          applicant_email: string
+          applicant_name: string
+          applicant_phone: string | null
+          cover_letter: string | null
+          created_at: string
+          id: string
+          job_id: string
+          resume_url: string | null
+          status: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          applicant_email: string
+          applicant_name: string
+          applicant_phone?: string | null
+          cover_letter?: string | null
+          created_at?: string
+          id?: string
+          job_id: string
+          resume_url?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          applicant_email?: string
+          applicant_name?: string
+          applicant_phone?: string | null
+          cover_letter?: string | null
+          created_at?: string
+          id?: string
+          job_id?: string
+          resume_url?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_applications_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jobs: {
+        Row: {
+          application_email: string | null
+          application_url: string | null
+          benefits: string | null
+          category: string
+          company: string
+          created_at: string
+          description: string
+          id: string
+          is_active: boolean
+          location: string
+          requirements: string
+          salary_range: string | null
+          title: string
+          type: string
+          updated_at: string
+          user_id: string
+          views_count: number
+        }
+        Insert: {
+          application_email?: string | null
+          application_url?: string | null
+          benefits?: string | null
+          category: string
+          company: string
+          created_at?: string
+          description: string
+          id?: string
+          is_active?: boolean
+          location: string
+          requirements: string
+          salary_range?: string | null
+          title: string
+          type: string
+          updated_at?: string
+          user_id: string
+          views_count?: number
+        }
+        Update: {
+          application_email?: string | null
+          application_url?: string | null
+          benefits?: string | null
+          category?: string
+          company?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          location?: string
+          requirements?: string
+          salary_range?: string | null
+          title?: string
+          type?: string
+          updated_at?: string
+          user_id?: string
+          views_count?: number
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null

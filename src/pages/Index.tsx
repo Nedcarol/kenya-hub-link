@@ -3,9 +3,15 @@ import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import CategoryGrid from "@/components/CategoryGrid";
 import IrresistibleOffer from "@/components/IrresistibleOffer";
+import StatsSection from "@/components/StatsSection";
+import InteractiveMap from "@/components/InteractiveMap";
+import TrendingSection from "@/components/TrendingSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Globe } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Globe, ArrowRight, Briefcase } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Index = () => {
   return (
@@ -30,6 +36,36 @@ const Index = () => {
         </div>
 
         <CategoryGrid />
+
+        <StatsSection />
+
+        <section className="container py-16 bg-gradient-to-br from-secondary/5 to-accent/5">
+          <Card className="bg-gradient-to-r from-blue-500/10 to-green-500/10 border-2 border-accent">
+            <CardHeader>
+              <div className="flex items-center gap-2 mb-2">
+                <Briefcase className="h-6 w-6 text-accent" />
+                <Badge variant="secondary" className="bg-accent text-white">New</Badge>
+              </div>
+              <CardTitle className="text-3xl">Looking for Work or Hiring?</CardTitle>
+              <CardDescription className="text-base">
+                Explore 350+ active job listings from top Kenyan companies. Post your vacancy or find your next opportunity.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button asChild size="lg" className="bg-gradient-to-r from-[#B91C1C] to-[#16A34A] hover:from-[#991B1B] hover:to-[#15803D]">
+                <Link to="/jobs">
+                  Browse All Jobs <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </section>
+
+        <TrendingSection />
+
+        <InteractiveMap />
+
+        <TestimonialsSection />
 
         <IrresistibleOffer />
 

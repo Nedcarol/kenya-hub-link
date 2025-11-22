@@ -14,6 +14,7 @@ import Restaurants from "./pages/Restaurants";
 import Artisans from "./pages/Artisans";
 import Diaspora from "./pages/Diaspora";
 import Auth from "./pages/Auth";
+import Jobs from "./pages/Jobs";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,6 +37,7 @@ const App = () => (
           <Route path="/restaurants" element={<Restaurants />} />
           <Route path="/artisans" element={<Artisans />} />
           <Route path="/diaspora" element={<Diaspora />} />
+          <Route path="/jobs" element={<Jobs />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/explore" element={<Index />} />
           <Route path="/create" element={<Index />} />
