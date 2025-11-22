@@ -155,7 +155,7 @@ const Articles = () => {
                   <CardTitle className="text-xl mb-2">{article.title}</CardTitle>
                   <CardDescription className="text-sm line-clamp-3">{article.description}</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="space-y-3">
                   <div className="flex items-center justify-between text-sm text-muted-foreground">
                     <div className="flex items-center">
                       <User className="h-3 w-3 mr-1" />
@@ -163,6 +163,9 @@ const Articles = () => {
                     </div>
                     <span>{article.date}</span>
                   </div>
+                  <Button className="w-full" variant="default">
+                    Read Article
+                  </Button>
                 </CardContent>
               </Card>
             ))}

@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const newsArticles = [
   {
@@ -66,9 +67,9 @@ const News = () => {
                   <CardDescription className="text-base">{article.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Click to read the full story about {article.category.toLowerCase()} developments in Kenya.
-                  </p>
+                  <Button className="w-full" variant="default">
+                    Read Full Story
+                  </Button>
                 </CardContent>
               </Card>
             ))}
