@@ -15,7 +15,10 @@ import Artisans from "./pages/Artisans";
 import Diaspora from "./pages/Diaspora";
 import Auth from "./pages/Auth";
 import Jobs from "./pages/Jobs";
+import PostJob from "./pages/PostJob";
+import JobDetail from "./pages/JobDetail";
 import NotFound from "./pages/NotFound";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +41,8 @@ const App = () => (
           <Route path="/artisans" element={<Artisans />} />
           <Route path="/diaspora" element={<Diaspora />} />
           <Route path="/jobs" element={<Jobs />} />
+          <Route path="/jobs/:id" element={<JobDetail />} />
+          <Route path="/post-job" element={<ProtectedRoute><PostJob /></ProtectedRoute>} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/explore" element={<Index />} />
           <Route path="/create" element={<Index />} />

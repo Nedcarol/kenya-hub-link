@@ -61,6 +61,11 @@ const Header = () => {
               <DropdownMenuItem asChild>
                 <Link to="/jobs">Job Vacancies</Link>
               </DropdownMenuItem>
+              {user && (
+                <DropdownMenuItem asChild>
+                  <Link to="/post-job">Post a Job</Link>
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem asChild>
                 <Link to="/diaspora">Diaspora</Link>
               </DropdownMenuItem>
@@ -146,6 +151,11 @@ const Header = () => {
               <DropdownMenuItem asChild>
                 <Link to="/jobs">Job Vacancies</Link>
               </DropdownMenuItem>
+              {user && (
+                <DropdownMenuItem asChild>
+                  <Link to="/post-job">Post a Job</Link>
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem asChild>
                 <Link to="/diaspora">Diaspora</Link>
               </DropdownMenuItem>
