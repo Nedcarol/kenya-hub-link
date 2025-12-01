@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Award, Heart, Sun, Moon } from "lucide-react";
 import { useState } from "react";
+import heroImage from "@/assets/hero-youth-entrepreneurs.jpg";
 
 const HeroSection = () => {
   const [isDark, setIsDark] = useState(true);
@@ -13,7 +14,7 @@ const HeroSection = () => {
         ? 'bg-gradient-to-br from-black via-kenya-black to-kenya-green/20' 
         : 'bg-gradient-to-br from-background via-muted/30 to-background'
     }`}>
-      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2032')] bg-cover bg-center opacity-20" />
+      <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${heroImage})` }} />
       
       <Button 
         onClick={() => setIsDark(!isDark)}
