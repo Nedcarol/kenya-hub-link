@@ -13,7 +13,7 @@ const HeroSection = () => {
         ? 'bg-gradient-to-br from-black via-kenya-black to-kenya-green/20' 
         : 'bg-gradient-to-br from-background via-muted/30 to-background'
     }`}>
-      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=2072')] bg-cover bg-center opacity-20" />
+      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070')] bg-cover bg-center opacity-20" />
       
       <Button 
         onClick={() => setIsDark(!isDark)}
@@ -41,12 +41,12 @@ const HeroSection = () => {
         </div>
 
         <h1 className="text-5xl md:text-7xl font-bold mb-6">
-          Kenya Connect Hub — <span className="text-accent">Discover</span>,{" "}
-          <span className="text-secondary">Create</span> & Connect
+          <span className="text-accent">Showcase Your Business</span> to{" "}
+          <span className="text-secondary">Thousands of Kenyans</span>
         </h1>
 
         <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-          Discover, Create & Connect with All Things Kenyan
+          Your Business Directory for SMEs — Connect with customers across Kenya
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
@@ -54,7 +54,7 @@ const HeroSection = () => {
             <Link to="/explore">Explore Content</Link>
           </Button>
           <Button asChild size="lg" className="bg-gradient-to-r from-[#B91C1C] to-[#16A34A] hover:from-[#991B1B] hover:to-[#15803D] text-white font-semibold">
-            <Link to="/create">Submit Content</Link>
+            <Link to="/create">Submit Your Listing</Link>
           </Button>
         </div>
 
